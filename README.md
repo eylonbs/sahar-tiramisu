@@ -2,71 +2,115 @@
 
 Landing page for ordering homemade Tiramisu. Designed for Instagram link-in-bio.
 
+**Live demo:** Deploy to GitHub Pages (see below)
+
+---
+
 ## Features
 
-- **Order form**: Name, phone, flavor (Regular/Matcha), quantity, date, time, delivery or pickup
-- **Delivery**: TLV only, 15₪
-- **WhatsApp button**: Pre-fills order details and opens WhatsApp
-- **Email form**: Formspree sends orders to Sahar's email
-- **Newsletter signup**: Optional updates
-- **Contact section**: Email + phone
+- **Menu from JSON** — Flavors, quantities, delivery options in `menu-data.json`
+- **Order form** — Name, phone, flavor, quantity, date, time, delivery/pickup
+- **Multiple submission options:**
+  - **Email** — Formspree sends orders to Sahar's inbox
+  - **WhatsApp** — Pre-filled message opens in WhatsApp
+  - **Fallback** — If Formspree not set up, opens mailto: with order details
+- **Newsletter** — Optional signup for updates
+- **Contact section** — Email + phone + Instagram
+- **Responsive** — Mobile-first for Instagram traffic
 
-## Setup (Before Going Live)
+---
 
-### 1. Formspree (for email delivery of orders)
+## Project Structure
 
-1. Go to [formspree.io](https://formspree.io) and create a free account
-2. Create a **new form** (e.g. "Tiramisu Orders")
-3. Copy the form ID from the form URL: `https://formspree.io/f/XYZABC` → `XYZABC`
-4. In `index.html`, replace `YOUR_FORM_ID` with your form ID in **both** places:
-   - Order form: `action="https://formspree.io/f/YOUR_FORM_ID"`
-   - Newsletter form: `action="https://formspree.io/f/YOUR_FORM_ID"` (or create a second form for newsletter)
-
-### 2. Instagram (optional)
-
-When Sahar has an Instagram handle, update the link in `index.html`:
-
-```html
-<a href="https://instagram.com/sahar_handle" ...>
+```
+Sahar_Tiramisu/
+├── index.html        # Main landing page
+├── config.js         # Contact info, Formspree IDs (edit before deploy)
+├── menu-data.json    # Product options (flavors, quantities, delivery)
+├── assets/
+│   ├── tiramisu.jpg  # Hero product photo
+│   └── design-reference.jpg
+└── README.md
 ```
 
-Search for `id="instagram-link"` and update the `href`.
+---
+
+## Setup Before Going Live
+
+### 1. Formspree (email orders)
+
+1. Go to [formspree.io](https://formspree.io) → Sign up (free)
+2. Create a new form → "Tiramisu Orders"
+3. Copy the form ID from the URL: `https://formspree.io/f/xyzabc` → `xyzabc`
+4. Edit `config.js` and set:
+   - `formspreeOrderId: "xyzabc"`
+   - `formspreeNewsletterId: "xyzabc"` (or create a second form for newsletter)
+
+### 2. config.js
+
+Edit `config.js` with:
+
+- `email` — Sahar's email
+- `phone` — For WhatsApp link (digits only, e.g. `972525236501`)
+- `phoneDisplay` — How to show (e.g. `+972 52-523-6501`)
+- `instagram` — Handle without @ (e.g. `sahar_tiramisu`)
+
+---
 
 ## Deploy to GitHub Pages
 
-1. Create a new repo on GitHub (e.g. `sahar-tiramisu`)
-2. Push this folder:
+### Option A: Create repo on GitHub, then push
+
+1. On GitHub: **New repository** → name it `sahar-tiramisu` (or similar)
+
+2. Run:
 
 ```bash
-cd Sahar_Tiramisu
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
+cd /Users/eylonb/Sahar_Tiramisu
 git remote add origin https://github.com/YOUR_USERNAME/sahar-tiramisu.git
+git branch -M main
 git push -u origin main
 ```
 
-3. In GitHub: **Settings → Pages → Source**: Deploy from branch `main`, folder `/ (root)`
-4. Your page will be at: `https://YOUR_USERNAME.github.io/sahar-tiramisu/`
+3. In the repo: **Settings → Pages**
+   - Source: **Deploy from a branch**
+   - Branch: `main` / `/(root)`
+   - Save
 
-Use that URL as the link in Sahar's Instagram bio.
+4. Page will be at: `https://YOUR_USERNAME.github.io/sahar-tiramisu/`
 
-## Images
+Use that URL in Sahar's Instagram bio.
 
-The `assets/` folder contains:
-- `tiramisu.jpg` — hero product photo
-- `design-reference.jpg` — design inspiration (Asparagus restaurant)
+### Option B: GitHub CLI
+
+```bash
+cd /Users/eylonb/Sahar_Tiramisu
+gh repo create sahar-tiramisu --public --source=. --push
+# Then enable Pages in Settings
+```
+
+---
 
 ## Local Preview
 
-Open `index.html` in a browser, or run:
-
 ```bash
+cd /Users/eylonb/Sahar_Tiramisu
 npx serve .
 ```
 
-Then visit `http://localhost:3000`.
+Open `http://localhost:3000`
+
+---
+
+## Menu Data (menu-data.json)
+
+Edit `menu-data.json` to change:
+
+- **flavors** — Add/remove (e.g. Regular, Matcha)
+- **quantities** — Portion options
+- **delivery** — Pickup vs delivery, price, area
+
+---
 
 ## Product Info (current)
 
