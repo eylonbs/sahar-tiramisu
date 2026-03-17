@@ -8,9 +8,9 @@ window.CONFIG = {
   phoneDisplay: "+972 52-523-6501",
 
   // Formspree: create form at https://formspree.io, then paste your form ID
-  formspreeOrderId: "YOUR_FORM_ID",
-  formspreeNewsletterId: "YOUR_FORM_ID",
+  formspreeOrderId: "https://formspree.io/f/mpqyobvw",
+  formspreeNewsletterId: "https://formspree.io/f/mpqyobvw",
 
   // Social (optional)
-  instagram: null,  // e.g. "sahar_tiramisu"
+  instagram: "eylonbenshitrit",  // e.g. "sahar_tiramisu"
 };
