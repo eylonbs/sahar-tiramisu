@@ -3,14 +3,14 @@
 
 window.CONFIG = {
   // Contact
-  email: "123eylon123@gmail.com",
-  phone: "+972525236501",        // No spaces/dashes for WhatsApp link
-  phoneDisplay: "+972 52-523-6501",
+  email: "Saharh8@gmail.com",
+  phone: "+972504449508",        // No spaces/dashes for WhatsApp link
+  phoneDisplay: "+972 50-444-9508",
 
   // Formspree: create form at https://formspree.io, then paste your form ID
-  formspreeOrderId: "https://formspree.io/f/mpqyobvw",
-  formspreeNewsletterId: "https://formspree.io/f/mpqyobvw",
+  formspreeOrderId: "mpqyobvw",
+  formspreeNewsletterId: "mpqyobvw",
 
   // Social (optional)
-  instagram: "eylonbenshitrit",  // e.g. "sahar_tiramisu"
+  instagram: "saharhoff",  // e.g. "sahar_tiramisu"
 };
