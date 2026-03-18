@@ -8,21 +8,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@0,400;0,600;0,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@0,400;0,600;0,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --cream: #f8f4e8;
-            --cream-dark: #f0ebe0;
+            --cream: #faf8f5;
+            --cream-dark: #f2efe8;
             --light-brown: #c4a574;
             --warm-brown: #a67c52;
             --burgundy: #722f37;
             --burgundy-dark: #5a252c;
-            --text: #3d3229;
-            --text-muted: #6b5d4f;
-            --yellowish: #fdf8e8;
+            --text: #2d2926;
+            --text-muted: #6b635c;
+            --yellowish: #fdfbf7;
         }
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'DM Sans', sans-serif;
             background: var(--cream);
             color: var(--text);
             margin: 0;
@@ -161,19 +161,41 @@
         }
         .copy-btn:hover { background: var(--burgundy-dark); }
         .copy-btn.copied { background: #22c55e; }
+        .hero-image { background: linear-gradient(180deg, rgba(250,248,245,0.4) 0%, var(--cream) 100%), url('assets/tiramisu.jpeg') center/cover no-repeat; }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
-    <main class="relative z-10 max-w-2xl mx-auto px-6 py-12 md:py-16">
-        <!-- Hero -->
-        <header class="text-center mb-12">
-            <h1 class="font-serif text-5xl md:text-7xl font-bold text-[var(--burgundy)] mb-2" aria-label="BENE - Artisanal Tiramisu">BENE</h1>
-            <p class="text-lg md:text-xl text-[var(--text-muted)]">Artisanal Tiramisu, Home Made</p>
+    <main class="relative z-10">
+        <!-- Hero with image -->
+        <header class="hero-image min-h-[55vh] flex flex-col items-center justify-center px-6 py-20">
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-[var(--burgundy)] mb-3 drop-shadow-sm" aria-label="BENE - Artisanal Tiramisu">BENE</h1>
+            <p class="text-lg md:text-xl text-[var(--text-muted)] font-medium">Artisanal Tiramisu, Home Made</p>
+            <p class="text-sm text-[var(--text-muted)] mt-2 opacity-90">0.5kg portions · Regular & Matcha · Tel Aviv</p>
         </header>
 
+        <!-- Product showcase -->
+        <section class="max-w-4xl mx-auto px-6 py-16">
+            <h2 class="font-serif text-2xl font-bold text-center text-[var(--burgundy)] mb-10">Our Flavors</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="card p-8 text-center fade-in">
+                    <span class="text-4xl mb-3 block">☕</span>
+                    <h3 class="font-serif text-xl font-bold text-[var(--text)]">Regular</h3>
+                    <p class="text-sm text-[var(--text-muted)] mt-1">Classic Italian tiramisu</p>
+                </div>
+                <div class="card p-8 text-center fade-in">
+                    <span class="text-4xl mb-3 block">🍵</span>
+                    <h3 class="font-serif text-xl font-bold text-[var(--text)]">Matcha</h3>
+                    <p class="text-sm text-[var(--text-muted)] mt-1">Green tea twist</p>
+                </div>
+            </div>
+        </section>
+
         <!-- Order Form -->
-        <section class="card p-6 md:p-10 mb-12" aria-labelledby="order-heading">
-            <h2 id="order-heading" class="font-serif text-2xl font-bold text-center mb-8 text-[var(--burgundy)]">Order</h2>
+        <section class="max-w-2xl mx-auto px-6 pb-16">
+        <div class="card p-6 md:p-10 mb-12" aria-labelledby="order-heading">
+            <h2 id="order-heading" class="font-serif text-2xl font-bold text-center mb-8 text-[var(--burgundy)]">Place Your Order</h2>
             <form id="order-form" class="space-y-6">
                 <div>
                     <label for="name" class="block text-sm text-[var(--text-muted)] mb-1">Name</label>
@@ -252,10 +274,12 @@
                     </button>
                 </div>
             </form>
+        </div>
         </section>
 
         <!-- Contact Section -->
-        <section class="card p-6 md:p-10 mb-12" aria-labelledby="contact-heading">
+        <section class="max-w-2xl mx-auto px-6 mb-16">
+        <div class="card p-8 md:p-12" aria-labelledby="contact-heading">
             <h2 id="contact-heading" class="font-serif text-2xl font-bold text-center mb-6 text-[var(--burgundy)]">Contact</h2>
             <div class="flex flex-col sm:flex-row gap-8 justify-center items-center">
                 <a href="#" id="email-link" class="flex items-center gap-3 text-[var(--text)] hover:text-[var(--burgundy)] transition-colors">
@@ -271,14 +295,8 @@
                     <span id="instagram-display">@saharhoff</span>
                 </a>
             </div>
-            <p class="text-center text-[var(--text-muted)] text-sm mt-6">We are waiting for you · Homemade Tiramisu · 0.5kg portions · Regular & Matcha · Delivery to TLV (15₪)</p>
-        </section>
-
-        <!-- Pay with Bit -->
-        <section id="bit-section" class="card p-6 mb-12 text-center">
-            <h2 class="font-serif text-xl font-bold mb-2 text-[var(--burgundy)]">Pay with Bit</h2>
-            <p class="text-sm text-[var(--text-muted)] mb-4">Simple, fast payments with the Bit app</p>
-            <a href="https://www.bitpay.co.il/he" id="bit-link" target="_blank" rel="noopener" class="btn-primary inline-block">Pay with Bit</a>
+            <p class="text-center text-[var(--text-muted)] text-sm mt-6">Homemade with love · 0.5kg portions · Delivery to TLV (15₪)</p>
+        </div>
         </section>
 
         <!-- Footer -->
@@ -428,7 +446,6 @@
             document.getElementById('instagram-link').href = 'https://instagram.com/' + CONFIG.instagram.replace('@', '');
             document.getElementById('instagram-display').textContent = '@' + CONFIG.instagram.replace('@', '');
         }
-        document.getElementById('bit-link').href = 'https://www.bitpay.co.il/he';
     </script>
 </body>
 </html>
