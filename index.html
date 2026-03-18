@@ -168,7 +168,7 @@
                     <div class="flavor-card-image" style="background-image: url('assets/tiramisu.jpeg')"></div>
                     <div class="p-6">
                         <h3 class="font-serif text-xl font-bold text-[var(--text)]">Regular</h3>
-                        <p class="text-sm text-[var(--text-muted)] mt-1">Classic Italian tiramisu</p>
+                        <p class="text-sm text-[var(--text-muted)] mt-1">Classic Italian tiramisu · 90₪</p>
                         <div class="flex items-center justify-between mt-4">
                             <div class="flex items-center gap-3">
                                 <button type="button" class="qty-btn flavor-qty-minus" data-flavor="regular" aria-label="Decrease">−</button>
@@ -183,7 +183,7 @@
                     <div class="flavor-card-image" style="background-image: url('assets/matcha_tiramisu.jpeg')"></div>
                     <div class="p-6">
                         <h3 class="font-serif text-xl font-bold text-[var(--text)]">Matcha</h3>
-                        <p class="text-sm text-[var(--text-muted)] mt-1">Green tea twist</p>
+                        <p class="text-sm text-[var(--text-muted)] mt-1">Green tea twist · 105₪</p>
                         <div class="flex items-center justify-between mt-4">
                             <div class="flex items-center gap-3">
                                 <button type="button" class="qty-btn flavor-qty-minus" data-flavor="matcha" aria-label="Decrease">−</button>
@@ -323,19 +323,21 @@
 
     <script src="config.js"></script>
     <script>
-        const CONFIG = window.CONFIG || { email: 'Saharh8@gmail.com', phone: '+972504449508', phoneDisplay: '+972 50-444-9508', instagram: 'saharhoff', bitPhone: '+972504449508', bitPhoneDisplay: '+972 50-444-9508', pricePerUnit: 50, deliveryFee: 15 };
+        const CONFIG = window.CONFIG || { email: 'Saharh8@gmail.com', phone: '+972504449508', phoneDisplay: '+972 50-444-9508', instagram: 'saharhoff', bitPhone: '+972504449508', bitPhoneDisplay: '+972 50-444-9508', priceRegular: 90, priceMatcha: 105, deliveryFee: 15 };
 
         let quantities = { regular: 0, matcha: 0 };
+        const PRICE = { regular: CONFIG.priceRegular ?? 90, matcha: CONFIG.priceMatcha ?? 105 };
 
         function getTotalQty() { return quantities.regular + quantities.matcha; }
-        function getSubtotal() { return getTotalQty() * (CONFIG.pricePerUnit || 50); }
+        function getSubtotal() { return (quantities.regular * PRICE.regular) + (quantities.matcha * PRICE.matcha); }
 
         function updateFlavorsUI() {
             document.querySelectorAll('[data-flavor]').forEach(el => {
                 const f = el.dataset.flavor;
                 const q = quantities[f] || 0;
+                const p = PRICE[f] || 90;
                 if (el.classList.contains('flavor-qty-display')) el.textContent = q;
-                if (el.classList.contains('flavor-subtotal')) el.textContent = (q * (CONFIG.pricePerUnit || 50)) + '₪';
+                if (el.classList.contains('flavor-subtotal')) el.textContent = (q * p) + '₪';
             });
             document.querySelectorAll('.flavor-qty-minus').forEach(btn => {
                 btn.disabled = (quantities[btn.dataset.flavor] || 0) <= 0;
@@ -400,7 +402,7 @@
             const matchaQty = parseInt(fd.get('matcha_qty') || 0, 10);
             const totalQty = regularQty + matchaQty;
             const isDelivery = (fd.get('delivery_type') || '').toLowerCase().includes('delivery');
-            const subtotal = totalQty * (CONFIG.pricePerUnit || 50);
+            const subtotal = (regularQty * PRICE.regular) + (matchaQty * PRICE.matcha);
             const total = subtotal + (isDelivery ? (CONFIG.deliveryFee || 15) : 0);
 
             let msg = "Hi! I'd like to order Tiramisu:\n\n";

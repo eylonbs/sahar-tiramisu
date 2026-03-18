@@ -14,6 +14,7 @@ window.CONFIG = {
   bitPhoneDisplay: "+972 50-444-9508",
 
   // Pricing (₪)
-  pricePerUnit: 50,      // Price per 0.5kg tiramisu
+  priceRegular: 90,     // Classic tiramisu per 0.5kg
+  priceMatcha: 105,     // Matcha tiramisu per 0.5kg
   deliveryFee: 15,      // TLV delivery
 };
