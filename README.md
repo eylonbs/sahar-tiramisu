@@ -1,122 +1,71 @@
-# Sahar's Tiramisu — Order Landing Page
+# BENE — Artisanal Tiramisu, Home Made
 
-Landing page for ordering homemade Tiramisu. Designed for Instagram link-in-bio.
-
-**Live demo:** Deploy to GitHub Pages (see below)
+Landing page for ordering homemade Tiramisu. Orders go directly to WhatsApp.
 
 ---
 
 ## Features
 
-- **Menu from JSON** — Flavors, quantities, delivery options in `menu-data.json`
-- **Order form** — Name, phone, flavor, quantity, date, time, delivery/pickup
-- **Multiple submission options:**
-  - **Email** — Formspree sends orders to Sahar's inbox
-  - **WhatsApp** — Pre-filled message opens in WhatsApp
-  - **Fallback** — If Formspree not set up, opens mailto: with order details
-- **Newsletter** — Optional signup for updates
-- **Contact section** — Email + phone + Instagram
-- **Responsive** — Mobile-first for Instagram traffic
+- **Light theme** — Cream, light brown, yellowish with burgundy accents
+- **BENE** — Large bold burgundy branding
+- **Order form** — Name, phone, flavor, quantity (+/−), date, time, delivery/pickup
+- **WhatsApp only** — All orders sent via WhatsApp (no Formspree needed)
+- **Address only for delivery** — Required only when delivery is selected
+- **Quantity +/−** — Choose 1–20 portions with buttons
+- **Over 6 tiramisu** — Shows direct contact message with WhatsApp link
+- **Bit payment** — Optional link (set `bitPaymentUrl` in config.js)
+- **Copyright** — © 2025 in footer
+- **Accessibility** — Basic ARIA labels, semantic HTML, focus states
 
 ---
 
-## Project Structure
+## Why WhatsApp Instead of Formspree?
 
-```
-Sahar_Tiramisu/
-├── index.html        # Main landing page
-├── config.js         # Contact info, Formspree IDs (edit before deploy)
-├── menu-data.json    # Product options (flavors, quantities, delivery)
-├── assets/
-│   ├── tiramisu.jpg  # Hero product photo
-│   └── design-reference.jpg
-└── README.md
-```
+**Formspree** sends form submissions to your email. **WhatsApp** opens a chat with a pre-filled message.
+
+For a small business like Sahar's Tiramisu:
+- **WhatsApp** — Orders go straight to Sahar's phone, he can reply instantly, no extra service
+- **Formspree** — Adds email as middleman; useful if you want an email backup or don't use WhatsApp
+
+Since all orders go to WhatsApp, Formspree is not needed.
 
 ---
 
-## Setup Before Going Live
+## Copyright
 
-### 1. Formspree (email orders)
+**Do you need it?** Not legally required for a simple landing page, but it's good practice. It shows ownership and year. We've added `© 2025 BENE · Sahar's Tiramisu` in the footer.
 
-1. Go to [formspree.io](https://formspree.io) → Sign up (free)
-2. Create a new form → "Tiramisu Orders"
-3. Copy the form ID from the URL: `https://formspree.io/f/xyzabc` → `xyzabc`
-4. Edit `config.js` and set:
-   - `formspreeOrderId: "xyzabc"`
-   - `formspreeNewsletterId: "xyzabc"` (or create a second form for newsletter)
+---
 
-### 2. config.js
+## Accessibility
 
-Edit `config.js` with:
+For a landing page like this, basic accessibility helps:
+- **Semantic HTML** — `<main>`, `<section>`, `<header>`, `<footer>`
+- **Labels** — Form inputs have `<label>` and `aria-label` where needed
+- **Focus** — Buttons and links are keyboard-focusable
+- **Contrast** — Light background with dark text meets basic readability
 
-- `email` — Sahar's email
-- `phone` — For WhatsApp link (digits only, e.g. `972525236501`)
-- `phoneDisplay` — How to show (e.g. `+972 52-523-6501`)
-- `instagram` — Handle without @ (e.g. `sahar_tiramisu`)
+A full accessibility overlay (e.g. UserWay, AccessiBe) is optional for a simple order page. If Sahar has customers who need screen readers or high contrast, we can add more.
+
+---
+
+## Config (config.js)
+
+```js
+email: "Saharh8@gmail.com",
+phone: "+972504449508",
+phoneDisplay: "+972 50-444-9508",
+bitPhone: "+972504449508",      // For Bit payment (usually same as phone)
+bitPhoneDisplay: "+972 50-444-9508",
+instagram: "saharhoff",
+pricePerUnit: 50,               // ₪ per 0.5kg tiramisu
+deliveryFee: 15,                // ₪ for TLV delivery
+```
 
 ---
 
 ## Deploy to GitHub Pages
 
-### Option A: Create repo on GitHub, then push
-
-1. On GitHub: **New repository** → name it `sahar-tiramisu` (or similar)
-
-2. Run:
-
-```bash
-cd /Users/eylonb/Sahar_Tiramisu
-git remote add origin https://github.com/YOUR_USERNAME/sahar-tiramisu.git
-git branch -M main
-git push -u origin main
-```
-
-3. In the repo: **Settings → Pages**
-   - Source: **Deploy from a branch**
-   - Branch: `main` / `/(root)`
-   - Save
-
-4. Page will be at: `https://YOUR_USERNAME.github.io/sahar-tiramisu/`
-
-Use that URL in Sahar's Instagram bio.
-
-### Option B: GitHub CLI
-
-```bash
-cd /Users/eylonb/Sahar_Tiramisu
-gh repo create sahar-tiramisu --public --source=. --push
-# Then enable Pages in Settings
-```
-
----
-
-## Local Preview
-
-```bash
-cd /Users/eylonb/Sahar_Tiramisu
-npx serve .
-```
-
-Open `http://localhost:3000`
-
----
-
-## Menu Data (menu-data.json)
-
-Edit `menu-data.json` to change:
-
-- **flavors** — Add/remove (e.g. Regular, Matcha)
-- **quantities** — Portion options
-- **delivery** — Pickup vs delivery, price, area
-
----
-
-## Product Info (current)
-
-| Item | Details |
-|------|---------|
-| Size | 0.5 kg |
-| Flavors | Regular, Matcha |
-| Delivery | TLV only, 15₪ |
-| Contact | 123eylon123@gmail.com, +972 52-523-6501 |
+1. Push to GitHub
+2. **Settings → Pages** → Deploy from branch `main`, root
+3. Live at `https://USERNAME.github.io/sahar-tiramisu/`

@@ -1,5 +1,4 @@
-// Sahar's Tiramisu — Configuration
-// Update these values before going live
+// BENE / Sahar's Tiramisu — Configuration
 
 window.CONFIG = {
   // Contact
@@ -7,10 +6,14 @@ window.CONFIG = {
   phone: "+972504449508",        // No spaces/dashes for WhatsApp link
   phoneDisplay: "+972 50-444-9508",
 
-  // Formspree: create form at https://formspree.io, then paste your form ID
-  formspreeOrderId: "mpqyobvw",
-  formspreeNewsletterId: "mpqyobvw",
+  // Social
+  instagram: "saharhoff",
 
-  // Social (optional)
-  instagram: "saharhoff",  // e.g. "sahar_tiramisu"
+  // Bit payment (Sahar's phone number for Bit app - same as contact usually)
+  bitPhone: "+972504449508",
+  bitPhoneDisplay: "+972 50-444-9508",
+
+  // Pricing (₪)
+  pricePerUnit: 50,      // Price per 0.5kg tiramisu
+  deliveryFee: 15,      // TLV delivery
 };

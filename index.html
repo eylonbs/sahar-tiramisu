@@ -3,45 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sahar's Tiramisu | Order Homemade Tiramisu</title>
+    <title>BENE | Artisanal Tiramisu, Home Made</title>
     <meta name="description" content="Order artisanal homemade Tiramisu in Tel Aviv. Regular & Matcha flavors. 0.5kg portions. Delivery to TLV.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@0,400;0,600;0,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0f0a08;
-            --bg-warm: #1a120e;
-            --bg-card: rgba(26, 18, 14, 0.92);
-            --accent: #c4956a;
-            --accent-gold: #d4af37;
             --cream: #f8f4e8;
-            --cream-muted: #e8dfd0;
-            --text: #f5f0e8;
-            --text-muted: #b8a898;
+            --cream-dark: #f0ebe0;
+            --light-brown: #c4a574;
+            --warm-brown: #a67c52;
+            --burgundy: #722f37;
+            --burgundy-dark: #5a252c;
+            --text: #3d3229;
+            --text-muted: #6b5d4f;
+            --yellowish: #fdf8e8;
         }
         body {
             font-family: 'Outfit', sans-serif;
-            background: var(--bg-dark);
+            background: var(--cream);
             color: var(--text);
             margin: 0;
             min-height: 100vh;
         }
-        .font-serif { font-family: 'Playfair Display', 'Cormorant Garamond', serif; }
-        .font-italic { font-family: 'Playfair Display', serif; font-style: italic; }
-        .glass-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(196, 149, 106, 0.2);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .card {
+            background: var(--yellowish);
+            border: 1px solid rgba(166, 124, 82, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
         }
         .input-field {
             background: transparent;
             border: none;
-            border-bottom: 2px solid rgba(196, 149, 106, 0.4);
+            border-bottom: 2px solid rgba(166, 124, 82, 0.4);
             color: var(--text);
             padding: 12px 0;
             width: 100%;
@@ -50,22 +47,22 @@
         }
         .input-field:focus {
             outline: none;
-            border-bottom-color: var(--accent);
+            border-bottom-color: var(--burgundy);
         }
         .input-field::placeholder { color: var(--text-muted); }
         select.input-field {
             cursor: pointer;
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23c4956a'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23722f37'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 0 center;
             background-size: 20px;
             padding-right: 28px;
         }
         .btn-primary {
-            background: transparent;
-            color: var(--cream);
-            border: 2px solid var(--accent);
+            background: var(--burgundy);
+            color: white;
+            border: 2px solid var(--burgundy);
             border-radius: 9999px;
             padding: 14px 32px;
             font-weight: 600;
@@ -74,17 +71,16 @@
             transition: all 0.3s ease;
         }
         .btn-primary:hover {
-            background: var(--accent);
-            color: var(--bg-dark);
+            background: var(--burgundy-dark);
+            border-color: var(--burgundy-dark);
             transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(196, 149, 106, 0.3);
         }
         .btn-whatsapp {
             background: #25D366;
             color: white;
             border: none;
             border-radius: 9999px;
-            padding: 12px 24px;
+            padding: 14px 28px;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
@@ -97,281 +93,282 @@
             background: #20bd5a;
             transform: scale(1.02);
         }
-        .btn-email {
-            background: transparent;
-            color: var(--accent);
-            border: 2px solid var(--accent);
-            border-radius: 9999px;
-            padding: 12px 24px;
-            font-weight: 600;
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--burgundy);
+            border-radius: 50%;
+            background: white;
+            color: var(--burgundy);
+            font-size: 1.25rem;
+            font-weight: 700;
             cursor: pointer;
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
             transition: all 0.2s;
         }
-        .btn-email:hover {
-            background: var(--accent);
-            color: var(--bg-dark);
+        .qty-btn:hover {
+            background: var(--burgundy);
+            color: white;
         }
-        .vertical-text {
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-            transform: rotate(180deg);
-            letter-spacing: 0.3em;
-            font-size: 0.75rem;
+        .qty-value {
+            min-width: 2.5rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.125rem;
         }
-        .section-divider {
-            width: 1px;
-            min-height: 60px;
-            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
-            opacity: 0.5;
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
         }
-        .hero-bg {
-            background: linear-gradient(180deg, rgba(15,10,8,0.3) 0%, rgba(15,10,8,0.7) 50%, var(--bg-dark) 100%),
-                        url('assets/tiramisu.jpeg') center/cover no-repeat;
-            background-color: var(--bg-dark);
-            background-attachment: fixed;
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
         }
-        @media (max-width: 768px) {
-            .hero-bg { background-attachment: scroll; }
+        .modal-content {
+            background: var(--cream);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transform: scale(0.95);
+            transition: transform 0.3s;
         }
-        .promo-bg {
-            background: linear-gradient(135deg, rgba(15,10,8,0.85) 0%, rgba(26,18,14,0.9) 100%),
-                        url('assets/tiramisu2.jpeg') center/cover no-repeat;
-            background-color: var(--bg-warm);
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
         }
-        .luxury-text { text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
+        .copy-btn {
+            background: var(--burgundy);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: var(--burgundy-dark); }
+        .copy-btn.copied { background: #22c55e; }
     </style>
 </head>
 <body>
-    <div class="relative min-h-screen">
-        <div class="fixed left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#c4956a]/40 to-transparent opacity-60 z-0"></div>
+    <main class="relative z-10 max-w-2xl mx-auto px-6 py-12 md:py-16">
+        <!-- Hero -->
+        <header class="text-center mb-12">
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-[var(--burgundy)] mb-2" aria-label="BENE - Artisanal Tiramisu">BENE</h1>
+            <p class="text-lg md:text-xl text-[var(--text-muted)]">Artisanal Tiramisu, Home Made</p>
+        </header>
 
-        <main class="relative z-10">
-            <!-- Hero: full tiramisu background -->
-            <section class="hero-bg min-h-[70vh] flex flex-col items-center justify-center py-24 px-6">
-                <p class="font-italic text-[#c4956a] text-sm md:text-base tracking-[0.3em] uppercase mb-4 luxury-text">Dolce Italiano</p>
-                <h1 class="font-serif text-4xl md:text-6xl font-bold text-center mb-3 text-[#f8f4e8] luxury-text">Sahar's Tiramisu</h1>
-                <p class="font-serif text-xl md:text-2xl text-[#e8dfd0]/90 text-center mb-8 luxury-text" id="hero-subtitle">0.5kg · Regular & Matcha · Homemade with love</p>
-                <div class="glass-card p-8 md:p-10 max-w-lg">
-                    <p class="text-center text-[#b8a898] text-sm">Artisanal Italian dessert · Handcrafted in Tel Aviv</p>
+        <!-- Order Form -->
+        <section class="card p-6 md:p-10 mb-12" aria-labelledby="order-heading">
+            <h2 id="order-heading" class="font-serif text-2xl font-bold text-center mb-8 text-[var(--burgundy)]">Order</h2>
+            <form id="order-form" class="space-y-6">
+                <div>
+                    <label for="name" class="block text-sm text-[var(--text-muted)] mb-1">Name</label>
+                    <input type="text" id="name" name="name" class="input-field" placeholder="Your name" required aria-required="true">
                 </div>
-            </section>
 
-            <!-- Order Form Section -->
-            <section class="max-w-2xl mx-auto px-6 -mt-6 pb-16">
-                <div class="glass-card p-6 md:p-10">
-                    <h2 class="font-serif text-2xl md:text-3xl font-bold text-center mb-8 text-[#f8f4e8]">Ordina · Order</h2>
-                    <form id="order-form" class="space-y-6">
-                        <input type="hidden" name="_subject" value="New Tiramisu Order">
-                        <input type="hidden" name="_template" value="table">
-
-                        <div>
-                            <label class="block text-sm text-[#b8a898] mb-1">Name</label>
-                            <input type="text" name="name" class="input-field" placeholder="Your name" required>
-                        </div>
-
-                        <div>
-                            <label class="block text-sm text-[#b8a898] mb-1">Phone</label>
-                            <input type="tel" name="phone" class="input-field" placeholder="+972 52 123 4567" required>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm text-[#b8a898] mb-1">Flavor</label>
-                                <select name="flavor" class="input-field" required id="flavor-select">
-                                    <option value="">Select flavor</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-sm text-[#b8a898] mb-1">Quantity</label>
-                                <select name="quantity" class="input-field" required id="quantity-select">
-                                    <option value="">How many?</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm text-[#b8a898] mb-1">Date</label>
-                                <input type="date" name="date" class="input-field" required>
-                            </div>
-                            <div>
-                                <label class="block text-sm text-[#b8a898] mb-1">Time</label>
-                                <input type="time" name="time" class="input-field" required>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-sm text-[#b8a898] mb-1">Delivery or Pickup</label>
-                            <select name="delivery_type" id="delivery-type" class="input-field" required>
-                                <option value="">Select</option>
-                            </select>
-                        </div>
-
-                        <div id="address-field" class="hidden">
-                            <label class="block text-sm text-[#b8a898] mb-1">Delivery Address</label>
-                            <input type="text" name="address" class="input-field" placeholder="Street, building, apartment">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm text-[#b8a898] mb-1">Notes (optional)</label>
-                            <textarea name="notes" class="input-field min-h-[80px] resize-y" placeholder="Special requests, allergies..."></textarea>
-                        </div>
-
-                        <div id="submit-buttons" class="flex flex-col gap-4 pt-4">
-                            <button type="submit" class="btn-primary w-full">Place Order (Email)</button>
-                            <button type="button" id="whatsapp-btn" class="btn-whatsapp w-full">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                                Order via WhatsApp
-                            </button>
-                        </div>
-                    </form>
+                <div>
+                    <label for="phone" class="block text-sm text-[var(--text-muted)] mb-1">Phone</label>
+                    <input type="tel" id="phone" name="phone" class="input-field" placeholder="+972 52 123 4567" required aria-required="true">
                 </div>
-            </section>
 
-            <!-- Contact & Promo: tiramisu2 background -->
-            <section class="promo-bg py-20 px-6">
-                <div class="max-w-4xl mx-auto">
-                    <div class="flex flex-col md:flex-row gap-10 md:gap-16 items-start">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="flavor" class="block text-sm text-[var(--text-muted)] mb-1">Flavor</label>
+                        <select name="flavor" id="flavor" class="input-field" required aria-required="true">
+                            <option value="">Select flavor</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Matcha">Matcha</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-[var(--text-muted)] mb-1">Quantity (0.5kg each)</label>
                         <div class="flex items-center gap-4">
-                            <span class="vertical-text text-[#b8a898]">CONTATTI</span>
-                            <div class="section-divider"></div>
-                            <div class="space-y-4">
-                                <a href="#" id="email-link" class="flex items-center gap-3 text-[#e8dfd0] hover:text-[#c4956a] transition-colors">
-                                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                                    <span id="email-display">Saharh8@gmail.com</span>
-                                </a>
-                                <a href="#" id="whatsapp-link" target="_blank" rel="noopener" class="flex items-center gap-3 text-[#e8dfd0] hover:text-[#c4956a] transition-colors">
-                                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                                    <span id="phone-display">+972 50-444-9508</span>
-                                </a>
-                            </div>
+                            <button type="button" class="qty-btn" id="qty-minus" aria-label="Decrease quantity">−</button>
+                            <span class="qty-value" id="qty-display">1</span>
+                            <button type="button" class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
                         </div>
-
-                        <div class="flex-1 text-center md:text-left">
-                            <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4 leading-tight text-[#f8f4e8]">Ti aspettiamo</h2>
-                            <p class="text-[#b8a898] text-base" id="promo-text">Homemade Tiramisu · 0.5kg portions · Regular & Matcha · Delivery to TLV (15₪)</p>
-                        </div>
-
-                        <div class="glass-card p-6 rounded-2xl w-44 flex flex-col items-center justify-center mx-auto md:mx-0">
-                            <span class="text-xs text-[#b8a898] uppercase tracking-wider">Orari</span>
-                            <span class="font-serif text-lg font-semibold mt-1 text-center text-[#e8dfd0]">Contact for availability</span>
-                        </div>
+                        <input type="hidden" name="quantity" id="quantity" value="1">
                     </div>
                 </div>
-            </section>
 
-            <!-- Newsletter Section -->
-            <section class="max-w-2xl mx-auto px-6 pb-16">
-                <div class="glass-card p-6 md:p-10">
-                    <h2 class="font-serif text-2xl font-bold mb-2 text-[#f8f4e8]">Iscriviti · Subscribe</h2>
-                    <p class="text-[#b8a898] text-sm mb-6">Get updates on new flavors and special offers</p>
-                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4">
-                        <input type="hidden" name="_subject" value="Newsletter Signup - Sahar's Tiramisu">
-                        <input type="text" name="name" class="input-field flex-1" placeholder="Name" required>
-                        <input type="email" name="email" class="input-field flex-1" placeholder="Email" required>
-                        <button type="submit" class="btn-primary shrink-0">Subscribe</button>
-                    </form>
-                    <div class="flex gap-4 mt-6">
-                        <a href="#" id="instagram-link" class="text-[#b8a898] hover:text-[#c4956a] transition-colors" aria-label="Instagram" title="Instagram">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.058 1.645-.07 4.849-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="date" class="block text-sm text-[var(--text-muted)] mb-1">Date</label>
+                        <input type="date" id="date" name="date" class="input-field" required aria-required="true">
+                    </div>
+                    <div>
+                        <label for="time" class="block text-sm text-[var(--text-muted)] mb-1">Time</label>
+                        <input type="time" id="time" name="time" class="input-field" required aria-required="true">
                     </div>
                 </div>
-            </section>
 
-            <p class="text-center text-[#b8a898] text-xs pb-8 font-serif">Sahar's Tiramisu</p>
-        </main>
+                <div>
+                    <label for="delivery-type" class="block text-sm text-[var(--text-muted)] mb-1">Delivery or Pickup</label>
+                    <select name="delivery_type" id="delivery-type" class="input-field" required aria-required="true">
+                        <option value="">Select</option>
+                        <option value="Pickup">Pickup</option>
+                        <option value="Delivery to TLV (+15₪)">Delivery to TLV (+15₪)</option>
+                    </select>
+                </div>
+
+                <div id="address-field" class="hidden">
+                    <label for="address" class="block text-sm text-[var(--text-muted)] mb-1">Delivery Address</label>
+                    <input type="text" id="address" name="address" class="input-field" placeholder="Street, building, apartment">
+                </div>
+
+                <div>
+                    <label for="notes" class="block text-sm text-[var(--text-muted)] mb-1">Notes (optional)</label>
+                    <textarea id="notes" name="notes" class="input-field min-h-[80px] resize-y" placeholder="Special requests, allergies..."></textarea>
+                </div>
+
+                <!-- Over 6: direct contact message -->
+                <div id="large-order-msg" class="hidden p-4 rounded-xl bg-[var(--cream-dark)] border border-[var(--light-brown)]">
+                    <p class="font-semibold text-[var(--burgundy)] mb-2">Orders over 6 tiramisu</p>
+                    <p class="text-sm text-[var(--text-muted)] mb-3">For large orders, please contact us directly to discuss.</p>
+                    <a href="#" id="large-order-whatsapp" class="btn-whatsapp inline-flex">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Contact via WhatsApp
+                    </a>
+                </div>
+
+                <div id="submit-buttons" class="flex flex-col gap-4 pt-4">
+                    <button type="button" id="whatsapp-btn" class="btn-whatsapp w-full">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Send Order via WhatsApp
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="card p-6 md:p-10 mb-12" aria-labelledby="contact-heading">
+            <h2 id="contact-heading" class="font-serif text-2xl font-bold text-center mb-6 text-[var(--burgundy)]">Contact</h2>
+            <div class="flex flex-col sm:flex-row gap-8 justify-center items-center">
+                <a href="#" id="email-link" class="flex items-center gap-3 text-[var(--text)] hover:text-[var(--burgundy)] transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <span id="email-display">Saharh8@gmail.com</span>
+                </a>
+                <a href="#" id="whatsapp-link" target="_blank" rel="noopener" class="flex items-center gap-3 text-[var(--text)] hover:text-[var(--burgundy)] transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span id="phone-display">+972 50-444-9508</span>
+                </a>
+                <a href="#" id="instagram-link" class="flex items-center gap-2 text-[var(--text)] hover:text-[var(--burgundy)] transition-colors" aria-label="Instagram">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.058 1.645-.07 4.849-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    <span id="instagram-display">@saharhoff</span>
+                </a>
+            </div>
+            <p class="text-center text-[var(--text-muted)] text-sm mt-6">We are waiting for you · Homemade Tiramisu · 0.5kg portions · Regular & Matcha · Delivery to TLV (15₪)</p>
+        </section>
+
+        <!-- Pay with Bit -->
+        <section id="bit-section" class="card p-6 mb-12 text-center">
+            <h2 class="font-serif text-xl font-bold mb-2 text-[var(--burgundy)]">Pay with Bit</h2>
+            <p class="text-sm text-[var(--text-muted)] mb-4">Simple, fast payments with the Bit app</p>
+            <a href="https://www.bitpay.co.il/he" id="bit-link" target="_blank" rel="noopener" class="btn-primary inline-block">Pay with Bit</a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8">
+            <p class="text-[var(--text-muted)] text-sm">© 2025 BENE · Sahar's Tiramisu</p>
+        </footer>
+    </main>
+
+    <!-- Payment confirmation modal -->
+    <div id="payment-modal" class="modal-overlay" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+        <div class="modal-content">
+            <h2 id="modal-title" class="font-serif text-2xl font-bold text-[var(--burgundy)] mb-4 text-center">Complete Your Payment</h2>
+            <p class="text-center text-[var(--text-muted)] text-sm mb-6">Your order has been sent to WhatsApp. Please complete the payment to confirm your reservation.</p>
+
+            <div class="bg-[var(--yellowish)] rounded-xl p-4 mb-6 space-y-2">
+                <p class="font-semibold text-[var(--text)]" id="modal-order-summary">—</p>
+                <p class="font-bold text-lg text-[var(--burgundy)]" id="modal-total">Total: — ₪</p>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm text-[var(--text-muted)] mb-2">Pay with Bit — send to this number:</p>
+                <div class="flex items-center gap-3">
+                    <span id="modal-bit-phone" class="font-mono font-bold text-lg text-[var(--burgundy)]">—</span>
+                    <button type="button" id="copy-phone-btn" class="copy-btn">Copy</button>
+                </div>
+            </div>
+
+            <p class="text-sm text-[var(--text-muted)] text-center mb-6 italic">We can only confirm your order after we receive the payment. Thank you for your understanding!</p>
+
+            <div class="flex flex-col gap-3">
+                <a href="https://www.bitpay.co.il/he" id="modal-bit-link" target="_blank" rel="noopener" class="btn-primary text-center block">Open Bit App / Website</a>
+                <button type="button" id="modal-close-btn" class="text-[var(--text-muted)] text-sm hover:text-[var(--burgundy)]">Close</button>
+            </div>
+        </div>
     </div>
 
     <script src="config.js"></script>
     <script>
-        // Load menu data and populate form
-        let MENU = {};
-        let CONFIG = window.CONFIG || { email: 'Saharh8@gmail.com', phone: '+972504449508', phoneDisplay: '+972 50-444-9508', formspreeOrderId: 'YOUR_FORM_ID', formspreeNewsletterId: 'YOUR_FORM_ID', instagram: 'saharhoff' };
+        const CONFIG = window.CONFIG || { email: 'Saharh8@gmail.com', phone: '+972504449508', phoneDisplay: '+972 50-444-9508', instagram: 'saharhoff', bitPhone: '+972504449508', bitPhoneDisplay: '+972 50-444-9508', pricePerUnit: 50, deliveryFee: 15 };
 
-        fetch('menu-data.json')
-            .then(r => r.json())
-            .then(data => {
-                MENU = data;
-                const f = document.getElementById('flavor-select');
-                (data.flavors || []).forEach(fl => {
-                    const opt = document.createElement('option');
-                    opt.value = fl.name;
-                    opt.textContent = fl.name;
-                    f.appendChild(opt);
-                });
-                const q = document.getElementById('quantity-select');
-                (data.quantities || []).forEach(qty => {
-                    const opt = document.createElement('option');
-                    opt.value = qty.value;
-                    opt.textContent = qty.label;
-                    q.appendChild(opt);
-                });
-                const d = document.getElementById('delivery-type');
-                if (data.delivery) {
-                    const pickup = data.delivery.pickup;
-                    const del = data.delivery.delivery;
-                    if (pickup) {
-                        const o = document.createElement('option');
-                        o.value = pickup.label;
-                        o.textContent = pickup.label;
-                        d.appendChild(o);
-                    }
-                    if (del) {
-                        const o = document.createElement('option');
-                        o.value = del.label + (del.price ? ` (+${del.price}${del.currency || '₪'})` : '');
-                        o.textContent = del.label + (del.price ? ` (+${del.price}${del.currency || '₪'})` : '');
-                        d.appendChild(o);
-                    }
-                }
-                const unit = data.product?.unitSize || '0.5';
-                const flavors = (data.flavors || []).map(f => f.name).join(' & ');
-                document.getElementById('hero-subtitle').textContent = `${unit}kg · ${flavors} · Homemade with love`;
-            })
-            .catch(() => {
-                document.getElementById('flavor-select').innerHTML = '<option value="Regular">Regular</option><option value="Matcha">Matcha</option>';
-                document.getElementById('quantity-select').innerHTML = '<option value="1">1 (0.5kg)</option><option value="2">2 (1kg)</option><option value="3">3 (1.5kg)</option><option value="4">4 (2kg)</option><option value="5">5+</option>';
-                document.getElementById('delivery-type').innerHTML = '<option value="Pickup">Pickup</option><option value="Delivery to TLV (+15₪)">Delivery to TLV (+15₪)</option>';
-            });
+        // Quantity +/- 
+        let qty = 1;
+        const qtyDisplay = document.getElementById('qty-display');
+        const qtyInput = document.getElementById('quantity');
+        const submitButtons = document.getElementById('submit-buttons');
+        const largeOrderMsg = document.getElementById('large-order-msg');
 
-        // Apply config
-        document.getElementById('email-link').href = 'mailto:' + CONFIG.email;
-        document.getElementById('email-display').textContent = CONFIG.email;
-        document.getElementById('whatsapp-link').href = 'https://wa.me/' + CONFIG.phone.replace(/\D/g, '');
-        document.getElementById('phone-display').textContent = CONFIG.phoneDisplay || CONFIG.phone;
-        if (CONFIG.instagram) {
-            document.getElementById('instagram-link').href = 'https://instagram.com/' + CONFIG.instagram;
-        } else {
-            document.getElementById('instagram-link').style.pointerEvents = 'none';
-            document.getElementById('instagram-link').style.opacity = '0.5';
+        document.getElementById('qty-minus').addEventListener('click', () => {
+            if (qty > 1) { qty--; updateQty(); }
+        });
+        document.getElementById('qty-plus').addEventListener('click', () => {
+            if (qty < 20) { qty++; updateQty(); }
+        });
+
+        function updateQty() {
+            qtyDisplay.textContent = qty;
+            qtyInput.value = qty;
+            if (qty > 6) {
+                submitButtons.classList.add('hidden');
+                largeOrderMsg.classList.remove('hidden');
+            } else {
+                submitButtons.classList.remove('hidden');
+                largeOrderMsg.classList.add('hidden');
+            }
         }
 
-        // Form action
-        const formId = CONFIG.formspreeOrderId && CONFIG.formspreeOrderId !== 'YOUR_FORM_ID'
-            ? CONFIG.formspreeOrderId : 'YOUR_FORM_ID';
-        document.getElementById('order-form').action = 'https://formspree.io/f/' + formId;
-        document.getElementById('order-form').method = 'POST';
-
-        const newsletterId = CONFIG.formspreeNewsletterId && CONFIG.formspreeNewsletterId !== 'YOUR_FORM_ID'
-            ? CONFIG.formspreeNewsletterId : formId;
-        document.getElementById('newsletter-form').action = 'https://formspree.io/f/' + newsletterId;
-        document.getElementById('newsletter-form').method = 'POST';
-
-        // Delivery type -> address visibility
+        // Address only for delivery
         document.getElementById('delivery-type').addEventListener('change', function() {
             const isDelivery = this.value && this.value.toLowerCase().includes('delivery');
             document.getElementById('address-field').classList.toggle('hidden', !isDelivery);
-            document.querySelector('[name="address"]').required = isDelivery;
+            document.getElementById('address').required = isDelivery;
         });
 
-        // WhatsApp button
+        // WhatsApp order
+        function openWhatsApp(msg) {
+            window.open('https://wa.me/' + (CONFIG.phone || '972504449508').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg), '_blank');
+        }
+
         document.getElementById('whatsapp-btn').addEventListener('click', function() {
             const form = document.getElementById('order-form');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
             const fd = new FormData(form);
+            const qty = parseInt(fd.get('quantity') || 1, 10);
+            const isDelivery = (fd.get('delivery_type') || '').toLowerCase().includes('delivery');
+            const subtotal = qty * (CONFIG.pricePerUnit || 50);
+            const total = subtotal + (isDelivery ? (CONFIG.deliveryFee || 15) : 0);
+
             let msg = "Hi! I'd like to order Tiramisu:\n\n";
             msg += `Name: ${fd.get('name') || ''}\n`;
             msg += `Phone: ${fd.get('phone') || ''}\n`;
@@ -382,19 +379,56 @@
             msg += `Type: ${fd.get('delivery_type') || ''}\n`;
             if (fd.get('address')) msg += `Address: ${fd.get('address')}\n`;
             if (fd.get('notes')) msg += `Notes: ${fd.get('notes')}\n`;
-            window.open('https://wa.me/' + (CONFIG.phone || '972504449508').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg), '_blank');
+            msg += `\nTotal: ${total}₪`;
+
+            openWhatsApp(msg);
+
+            // Show payment modal
+            const flavor = fd.get('flavor') || '';
+            const date = fd.get('date') || '';
+            const time = fd.get('time') || '';
+            const summary = `${qty}× ${flavor} Tiramisu (0.5kg) · ${date} ${time}${isDelivery ? ' · Delivery' : ' · Pickup'}`;
+            document.getElementById('modal-order-summary').textContent = summary;
+            document.getElementById('modal-total').textContent = `Total: ${total}₪`;
+            document.getElementById('modal-bit-phone').textContent = CONFIG.bitPhoneDisplay || CONFIG.bitPhone || CONFIG.phoneDisplay;
+            document.getElementById('payment-modal').classList.add('open');
         });
 
-        // Form submit feedback
-        document.getElementById('order-form').addEventListener('submit', function(e) {
-            if (formId === 'YOUR_FORM_ID') {
-                e.preventDefault();
-                const fd = new FormData(this);
-                const body = Array.from(fd.entries()).map(([k,v]) => k + ': ' + v).join('\n');
-                window.location.href = 'mailto:' + CONFIG.email + '?subject=New%20Tiramisu%20Order&body=' + encodeURIComponent(body);
-                return;
-            }
+        // Modal: copy phone, close
+        document.getElementById('copy-phone-btn').addEventListener('click', function() {
+            const phone = (CONFIG.bitPhone || CONFIG.phone || '').replace(/\D/g, '');
+            const toCopy = phone.startsWith('972') ? '0' + phone.slice(3) : phone; // 0504449508 for Bit
+            navigator.clipboard.writeText(toCopy).then(() => {
+                this.textContent = 'Copied!';
+                this.classList.add('copied');
+                setTimeout(() => { this.textContent = 'Copy'; this.classList.remove('copied'); }, 2000);
+            });
         });
+        document.getElementById('modal-close-btn').addEventListener('click', () => {
+            document.getElementById('payment-modal').classList.remove('open');
+        });
+        document.getElementById('payment-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'payment-modal') document.getElementById('payment-modal').classList.remove('open');
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') document.getElementById('payment-modal').classList.remove('open');
+        });
+
+        document.getElementById('large-order-whatsapp').addEventListener('click', function(e) {
+            e.preventDefault();
+            openWhatsApp("Hi! I'd like to place a large order (over 6 tiramisu). Can we discuss?");
+        });
+
+        // Config
+        document.getElementById('email-link').href = 'mailto:' + CONFIG.email;
+        document.getElementById('email-display').textContent = CONFIG.email;
+        document.getElementById('whatsapp-link').href = 'https://wa.me/' + CONFIG.phone.replace(/\D/g, '');
+        document.getElementById('phone-display').textContent = CONFIG.phoneDisplay || CONFIG.phone;
+        if (CONFIG.instagram) {
+            document.getElementById('instagram-link').href = 'https://instagram.com/' + CONFIG.instagram.replace('@', '');
+            document.getElementById('instagram-display').textContent = '@' + CONFIG.instagram.replace('@', '');
+        }
+        document.getElementById('bit-link').href = 'https://www.bitpay.co.il/he';
     </script>
 </body>
 </html>
