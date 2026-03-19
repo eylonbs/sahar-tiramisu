@@ -3,31 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BENE | Artisanal Tiramisu, Home Made</title>
-    <meta name="description" content="Order artisanal homemade Tiramisu in Tel Aviv. Regular & Matcha flavors. 0.5kg portions. Delivery to TLV.">
+    <title>VENETO | Artisanal Tiramisu, Home Made</title>
+    <meta name="description" content="VENETO — Artisanal tiramisu with homemade mascarpone. Regular & Matcha flavors. 0.5kg portions. Delivery to TLV.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@0,400;0,600;0,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --cream: #faf8f5;
-            --cream-dark: #f2efe8;
+            --cream: #f5f0e8;
+            --cream-dark: #ebe4d8;
+            --cream-warm: #e8dfd0;
             --light-brown: #c4a574;
+            --light-brown-soft: #d4c4a8;
             --warm-brown: #a67c52;
             --burgundy: #722f37;
             --burgundy-dark: #5a252c;
             --text: #2d2926;
             --text-muted: #6b635c;
-            --yellowish: #fdfbf7;
+            --card-bg: #f0e9df;
+            --cream-light: #faf6ef;
+            --card-border: rgba(166, 124, 82, 0.25);
         }
         body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); margin: 0; min-height: 100vh; }
         .font-serif { font-family: 'Playfair Display', serif; }
         .card {
-            background: var(--yellowish);
-            border: 1px solid rgba(166, 124, 82, 0.2);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            box-shadow: 0 4px 20px rgba(166, 124, 82, 0.08);
         }
         .flavor-card {
             overflow: hidden;
@@ -93,7 +97,7 @@
             height: 36px;
             border: 2px solid var(--burgundy);
             border-radius: 50%;
-            background: white;
+            background: var(--cream-light);
             color: var(--burgundy);
             font-size: 1.1rem;
             font-weight: 700;
@@ -120,7 +124,7 @@
         }
         .modal-overlay.open { opacity: 1; visibility: visible; }
         .modal-content {
-            background: var(--cream);
+            background: var(--cream-light);
             border-radius: 20px;
             padding: 2rem;
             max-width: 420px;
@@ -143,7 +147,7 @@
         }
         .copy-btn:hover { background: var(--burgundy-dark); }
         .copy-btn.copied { background: #22c55e; }
-        .hero-image { background: linear-gradient(180deg, rgba(250,248,245,0.4) 0%, var(--cream) 100%), url('assets/tiramisu.jpeg') center/cover no-repeat; }
+        .hero-image { background: linear-gradient(180deg, rgba(245,240,232,0.5) 0%, var(--cream) 100%), url('assets/tiramisu.jpeg') center/cover no-repeat; }
         .step-section { display: none; }
         .step-section.active { display: block; animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -153,15 +157,15 @@
     <main class="relative z-10">
         <!-- Hero -->
         <header class="hero-image min-h-[45vh] flex flex-col items-center justify-center px-6 py-16">
-            <h1 class="font-serif text-5xl md:text-7xl font-bold text-[var(--burgundy)] mb-3 drop-shadow-sm">BENE</h1>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-[var(--burgundy)] mb-3 drop-shadow-sm">VENETO</h1>
             <p class="text-lg md:text-xl text-[var(--text-muted)] font-medium">Artisanal Tiramisu, Home Made</p>
-            <p class="text-sm text-[var(--text-muted)] mt-2 opacity-90">0.5kg portions · Regular & Matcha · Tel Aviv</p>
+            <p class="text-sm text-[var(--text-muted)] mt-2 opacity-90">Homemade mascarpone · 0.5kg portions · Regular & Matcha · Tel Aviv</p>
         </header>
 
         <!-- Step 1: Choose flavors -->
         <section id="step-flavors" class="step-section active max-w-4xl mx-auto px-6 py-12">
             <h2 class="font-serif text-2xl font-bold text-center text-[var(--burgundy)] mb-8">Choose Your Tiramisu</h2>
-            <p class="text-center text-[var(--text-muted)] text-sm mb-10">Select the amount for each flavor. Each portion is 0.5kg.</p>
+            <p class="text-center text-[var(--text-muted)] text-sm mb-10">Homemade mascarpone in every bite. Select the amount for each flavor. Each portion is 0.5kg.</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
                 <div class="card flavor-card">
@@ -180,7 +184,7 @@
                     </div>
                 </div>
                 <div class="card flavor-card">
-                    <div class="flavor-card-image" style="background-image: url('assets/matcha_tiramisu.jpeg')"></div>
+                    <div class="flavor-card-image" style="background-image: url('assets/matcha_tiramisu.png')"></div>
                     <div class="p-6">
                         <h3 class="font-serif text-xl font-bold text-[var(--text)]">Matcha</h3>
                         <p class="text-sm text-[var(--text-muted)] mt-1">Green tea twist · 105₪</p>
@@ -288,12 +292,12 @@
                         <span id="instagram-display">@saharhoff</span>
                     </a>
                 </div>
-                <p class="text-center text-[var(--text-muted)] text-sm mt-6">Homemade with love · 0.5kg portions · Delivery to TLV (15₪)</p>
+                <p class="text-center text-[var(--text-muted)] text-sm mt-6">Homemade mascarpone · Made with love · 0.5kg portions · Delivery to TLV (15₪)</p>
             </div>
         </section>
 
         <footer class="text-center py-8">
-            <p class="text-[var(--text-muted)] text-sm">© 2025 BENE · Sahar's Tiramisu</p>
+            <p class="text-[var(--text-muted)] text-sm">© 2025 VENETO · Sahar's Tiramisu</p>
         </footer>
     </main>
 
@@ -302,7 +306,7 @@
         <div class="modal-content">
             <h2 id="modal-title" class="font-serif text-2xl font-bold text-[var(--burgundy)] mb-4 text-center">Complete Your Payment</h2>
             <p class="text-center text-[var(--text-muted)] text-sm mb-6">Your order has been sent to WhatsApp. Please complete the payment to confirm.</p>
-            <div class="bg-[var(--yellowish)] rounded-xl p-4 mb-6 space-y-2">
+            <div class="bg-[var(--card-bg)] rounded-xl p-4 mb-6 space-y-2">
                 <p class="font-semibold text-[var(--text)]" id="modal-order-summary">—</p>
                 <p class="font-bold text-lg text-[var(--burgundy)]" id="modal-total">Total: — ₪</p>
             </div>

@@ -1,4 +1,4 @@
-// BENE / Sahar's Tiramisu — Configuration
+// VENETO / Sahar's Tiramisu — Configuration
 
 window.CONFIG = {
   // Contact

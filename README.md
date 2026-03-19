@@ -1,4 +1,4 @@
-# BENE — Artisanal Tiramisu, Home Made
+# VENETO — Artisanal Tiramisu, Home Made
 
 Landing page for ordering homemade Tiramisu. Orders go directly to WhatsApp.
 
@@ -7,7 +7,7 @@ Landing page for ordering homemade Tiramisu. Orders go directly to WhatsApp.
 ## Features
 
 - **Light theme** — Cream, light brown, yellowish with burgundy accents
-- **BENE** — Large bold burgundy branding
+- **VENETO** — Large bold burgundy branding
 - **Order form** — Name, phone, flavor, quantity (+/−), date, time, delivery/pickup
 - **WhatsApp only** — All orders sent via WhatsApp (no Formspree needed)
 - **Address only for delivery** — Required only when delivery is selected
@@ -33,7 +33,7 @@ Since all orders go to WhatsApp, Formspree is not needed.
 
 ## Copyright
 
-**Do you need it?** Not legally required for a simple landing page, but it's good practice. It shows ownership and year. We've added `© 2025 BENE · Sahar's Tiramisu` in the footer.
+**Do you need it?** Not legally required for a simple landing page, but it's good practice. It shows ownership and year. We've added `© 2025 VENETO · Sahar's Tiramisu` in the footer.
 
 ---
 
@@ -58,7 +58,8 @@ phoneDisplay: "+972 50-444-9508",
 bitPhone: "+972504449508",      // For Bit payment (usually same as phone)
 bitPhoneDisplay: "+972 50-444-9508",
 instagram: "saharhoff",
-pricePerUnit: 50,               // ₪ per 0.5kg tiramisu
+priceRegular: 90,               // ₪ per 0.5kg classic
+priceMatcha: 105,               // ₪ per 0.5kg matcha
 deliveryFee: 15,                // ₪ for TLV delivery
 ```
 
